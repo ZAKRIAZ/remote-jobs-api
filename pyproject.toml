@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "remote-jobs-api"
+version = "0.1.0"
+description = "Remote jobs API client and CLI: one deduplicated feed from RemoteOK, We Work Remotely, Remotive, Himalayas and more remote job boards, via an Apify actor."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Flash Scrape" }]
+keywords = [
+    "remote jobs api",
+    "remote job aggregator",
+    "remote job scraper",
+    "remote jobs",
+    "job scraper",
+    "remoteok",
+    "weworkremotely",
+    "apify",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: Office/Business",
+]
+dependencies = []
+
+[project.urls]
+"Remote Jobs Scraper on Apify" = "https://apify.com/flash_scraper/remote-job-aggregator"
+
+[project.scripts]
+remote-jobs-api = "remote_jobs_api.cli:main"
+
+[tool.setuptools]
+packages = ["remote_jobs_api"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

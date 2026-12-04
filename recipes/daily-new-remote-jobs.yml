@@ -1,0 +1,83 @@
+# Daily remote job alert on GitHub Actions: only NEW remote jobs, saved as a CSV artifact.
+#
+# Once a day this runs the Remote Jobs Scraper actor on Apify
+# (https://apify.com/flash_scraper/remote-job-aggregator) with onlyNewJobs on: each run returns
+# only postings that earlier onlyNewJobs runs of the same search did not deliver, and the
+# workflow uploads them as new-remote-jobs-<date>.csv plus the run's RUN_SUMMARY receipt.
+#
+# Setup (once):
+#   1. The job runs `python3 -m remote_jobs_api` from the repository it lives in, so that
+#      repository needs the remote_jobs_api/ folder: fork this repository or copy the folder.
+#   2. Settings -> Secrets and variables -> Actions -> New repository secret:
+#      name APIFY_TOKEN, value = your Apify API token (https://console.apify.com/settings/integrations).
+#   3. Copy this file to .github/workflows/daily-new-remote-jobs.yml and edit SEARCH_TERMS.
+#   4. Actions -> "Daily new remote jobs" -> Run workflow. This first run is the baseline: it
+#      delivers every current match, up to MAX_ITEMS.
+#
+# Cost: the actor runs in YOUR Apify account and Apify bills it: $0.003 per delivered job on
+# Apify's free plan (less on paid plans) plus a $0.00005 start fee per run. With MAX_ITEMS 300
+# the baseline bills at most 300 jobs ($0.90 at the free-plan rate); later runs bill only new
+# postings, and a day with nothing new delivers 0 rows and bills only the start fee.
+# MAX_CHARGE_USD caps what any single run may charge.
+#
+# Matching: SEARCH_TERMS match job titles (any term matches). Add --match-descriptions to the
+# command to also match tags and the first 500 description characters.
+#
+# Changing SEARCH_TERMS (even a letter's case), the boards or a filter starts a new search with
+# its own baseline. The onlyNewJobs memory lives in your Apify account, not in this repository.
+#
+# Schedule: daily is what the boards' own refresh cycles justify; never run it more than hourly
+# (Jobicy asks for at most one automated poll an hour). GitHub can start scheduled runs late and
+# turns off schedules in a public repository after 60 days without repository activity.
+
+name: Daily new remote jobs
+
+on:
+  schedule:
+    - cron: "17 7 * * *" # 07:17 UTC every day; GitHub may start scheduled runs late
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-new-remote-jobs
+  cancel-in-progress: false
+
+env:
+  SEARCH_TERMS: "python, data engineer" # comma-separated; a job matches if any term matches its title
+  MAX_ITEMS: "300"
+  MAX_CHARGE_USD: "1.00"
+
+jobs:
+  new-remote-jobs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Fetch only new remote jobs
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+        run: |
+          python3 -m remote_jobs_api \
+            --terms "$SEARCH_TERMS" \
+            --only-new \
+            --max-items "$MAX_ITEMS" \
+            --max-charge-usd "$MAX_CHARGE_USD" \
+            --csv "new-remote-jobs-$(date -u +%Y-%m-%d).csv" \
+            --summary run-summary.json \
+            --markdown "$GITHUB_STEP_SUMMARY"
+
+      - name: Save the CSV as an artifact
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: new-remote-jobs-${{ github.run_number }}
+          path: |
+            new-remote-jobs-*.csv
+            run-summary.json
+          if-no-files-found: ignore
+          retention-days: 30

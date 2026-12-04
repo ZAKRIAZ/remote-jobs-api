@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Never commit an API token
+.env
+.env.*
+
+# Files the CLI and the recipe write when you run them from the repository root
+/remote-jobs*.csv
+/remote-jobs*.json
+/new-remote-jobs-*.csv
+/jobs.csv
+/jobs.json
+/run-summary.json

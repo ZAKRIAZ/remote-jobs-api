@@ -1,0 +1,15 @@
+{
+  "name": "remote-jobs-api",
+  "description": "Remote jobs API, remote job aggregator & remote job scraper: RemoteOK, We Work Remotely, Remotive, Himalayas + 5 more boards in one deduped feed via Apify.",
+  "homepage": "https://apify.com/flash_scraper/remote-job-aggregator",
+  "topics": [
+    "remote-jobs-api",
+    "remote-jobs",
+    "remote-job-aggregator",
+    "remote-job-scraper",
+    "job-scraper",
+    "remote-work",
+    "apify",
+    "python"
+  ]
+}
