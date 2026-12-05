@@ -414,6 +414,10 @@ python3 -m unittest discover -s tests
 The tests use only the standard library. HTTP goes to a small fake of the Apify API on
 `127.0.0.1`, so they need no token and start no runs.
 
+## Guides
+
+- [Best Remote Job Scrapers on Apify in 2026, Compared](https://zakriaz.github.io/flash-scrape-blog/best-remote-job-scrapers-apify-2026/): a dated comparison of remote job scrapers on the Apify Store.
+
 ## License
 
 The code in this repository is MIT licensed (see [LICENSE](LICENSE)). The job postings belong to
