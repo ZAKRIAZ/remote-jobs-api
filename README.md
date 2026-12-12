@@ -23,6 +23,8 @@ remote jobs to a CSV every day.
 [Daily alert](#daily-new-remote-jobs-on-github-actions) · [Inputs](#inputs) ·
 [Output](#example-output) · [Pricing](#pricing) · [Limits](#limits) · [FAQ](#faq)
 
+![Real run: 100 remote jobs from 9 job boards in 5.4 seconds](assets/demo.gif)
+
 ## Quick start (Python, 10 lines)
 
 ```bash
