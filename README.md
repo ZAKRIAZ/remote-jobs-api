@@ -1,7 +1,7 @@
 # Remote Jobs API: remote job aggregator and remote job scraper for RemoteOK, We Work Remotely, Remotive, Himalayas and more
 
 **One API call, nine remote job boards, one deduplicated feed.** The
-[Remote Jobs Scraper](https://apify.com/flash_scraper/remote-job-aggregator) actor on Apify
+[Remote Jobs Scraper & Aggregator](https://apify.com/flash_scraper/remote-job-aggregator) actor on Apify
 (`flash_scraper/remote-job-aggregator`) sweeps **RemoteOK, We Work Remotely, Working Nomads,
 DevITjobs US and UK, Remotive, Jobicy, Himalayas and the Hacker News "Who is hiring?" thread**,
 merges the same role found on several boards into one row, and returns remote jobs as JSON or CSV:
@@ -15,7 +15,7 @@ remote jobs to a CSV every day.
 > **Who pays for what:** the code here calls the actor with **your own Apify API token**
 > (`APIFY_TOKEN`). Each run executes in your Apify account and **Apify bills your account**:
 > $0.003 per delivered job on Apify's free plan ($3 per 1,000 jobs), less on paid plans, plus a
-> $0.00005 start fee per run. See [Pricing](#pricing).
+> $0.00005 start fee per run (read 2026-12-18). See [Pricing](#pricing).
 
 **[Open the actor on Apify](https://apify.com/flash_scraper/remote-job-aggregator)** ·
 [Quick start](#quick-start-python-10-lines) · [curl](#curl-run-it-synchronously) ·
@@ -289,7 +289,7 @@ it is never searched or billed.
 
 ## Pricing
 
-Pay per delivered job, from the actor's live pricing record (read 2026-12-04; the
+Pay per delivered job, from the actor's live pricing record (read 2026-12-18 from the public Apify Store API; the
 [Pricing tab](https://apify.com/flash_scraper/remote-job-aggregator/pricing) on the actor page is
 always authoritative):
 
@@ -298,7 +298,7 @@ always authoritative):
 | Free | $0.003 | $3.00 |
 | Bronze | $0.0027 | $2.70 |
 | Silver | $0.0024 | $2.40 |
-| Gold, Platinum, Diamond | $0.0021 | $2.10 |
+| Gold | $0.0021 | $2.10 |
 
 Each run also bills one "Actor start" event of $0.00005 (one per GB of run memory, minimum one;
 this actor's runs use at most 1 GB).
@@ -335,7 +335,7 @@ this actor's runs use at most 1 GB).
 - **Visa and relocation flags read English phrasing**; an offer worded another way, or in another
   language, stays `null`.
 - **Not LinkedIn, Indeed or Glassdoor.** This actor covers remote-first boards. The same publisher's
-  [Multi Job Board Scraper](https://apify.com/flash_scraper/multi-jobboard-scraper) covers those
+  [Job Scraper API](https://apify.com/flash_scraper/multi-jobboard-scraper) covers those
   three.
 - **Fair use.** Jobicy asks for at most one automated poll an hour and Remotive advises at most four
   requests a day, so schedule this actor at most hourly; daily is the cadence the boards' own
